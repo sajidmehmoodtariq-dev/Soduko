@@ -1,0 +1,184 @@
+.panel {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid rgba(212, 164, 58, 0.18);
+  border-radius: 3px;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  animation: slideIn 0.3s ease both;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.heading {
+  font-family: var(--font-ui);
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0;
+}
+
+/* ── Pivot table ─────────────────────────────────── */
+.tableWrap { overflow: hidden; }
+
+.table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-family: var(--font-ui);
+}
+
+.table thead th {
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0 0.25rem 0.5rem;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid rgba(212, 164, 58, 0.18);
+}
+
+.metricHeader { width: 4.75rem; }
+
+.resultBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  font-size: 0.55rem;
+  font-weight: 700;
+  margin-left: 0.3rem;
+  vertical-align: middle;
+}
+.ok   { background: rgba(109, 179, 242, 0.15); color: #6db3f2; border: 1px solid rgba(109,179,242,0.3); }
+.fail { background: rgba(248, 113, 113, 0.12); color: #f87171; border: 1px solid rgba(248,113,113,0.3); }
+
+.metricLabel {
+  font-size: 0.52rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 0.35rem 0.25rem 0.35rem 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+
+.table tbody tr:last-child .metricLabel,
+.table tbody tr:last-child .metricVal { border-bottom: none; }
+
+.metricVal {
+  font-size: 0.64rem;
+  font-weight: 600;
+  color: var(--text);
+  text-align: center;
+  padding: 0.35rem 0.25rem;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+/* ── Bar chart ───────────────────────────────────── */
+.chartWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.chartLabel {
+  font-family: var(--font-ui);
+  font-size: 0.52rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ── Recharts custom tooltip ─────────────────────── */
+.tooltip {
+  background: #14131f;
+  border: 1px solid rgba(212, 164, 58, 0.25);
+  border-radius: 3px;
+  padding: 0.4rem 0.7rem;
+  font-family: var(--font-ui);
+}
+.ttLabel {
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+.ttVal {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-top: 0.1rem;
+}
+
+/* ── Single-solver panel ─────────────────────────── */
+.single {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.status {
+  font-family: var(--font-ui);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  padding: 0.25em 0.7em;
+  border-radius: 2px;
+  align-self: flex-start;
+}
+
+.statRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem;
+}
+
+@media (max-width: 1180px) {
+  .panel {
+    max-width: 468px;
+  }
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 3px;
+  padding: 0.6rem 0.5rem;
+}
+
+.statVal {
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.02em;
+}
+
+.statLabel {
+  font-family: var(--font-ui);
+  font-size: 0.52rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}

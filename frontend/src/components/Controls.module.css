@@ -1,0 +1,228 @@
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+/* ── Row label + segmented group ─────────────────── */
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.rowLabel {
+  font-family: var(--font-ui);
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ── Segmented selector ──────────────────────────── */
+.segmented {
+  display: grid;
+  grid-template-columns: 1fr;
+  width: 100%;
+  border: 1px solid rgba(212, 164, 58, 0.2);
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+/* Algorithm row has 5 options */
+.algoSeg { grid-template-columns: 1fr; }
+
+.seg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 0.2rem;
+  background: transparent;
+  border: none;
+  border-right: none;
+  border-bottom: 1px solid rgba(212, 164, 58, 0.12);
+  cursor: pointer;
+  transition: background 0.15s;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.seg:last-child { border-right: none; }
+.seg:last-child { border-bottom: none; }
+
+.seg:hover:not(:disabled) { background: var(--accent-dim); }
+.seg:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.segActive {
+  background: var(--accent-dim);
+  position: relative;
+}
+.segActive::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--accent);
+}
+
+/* "Compare All" gets a subtle tint */
+.segAll.segActive { background: rgba(109, 179, 242, 0.1); }
+.segAll.segActive::after { background: var(--solved); }
+
+.segLabel {
+  font-family: var(--font-ui);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--text);
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.segActive .segLabel  { color: var(--accent); }
+.segAll.segActive .segLabel { color: var(--solved); }
+
+.segSub {
+  font-family: var(--font-ui);
+  font-size: 0.52rem;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+}
+
+@media (max-width: 1180px) {
+  .segLabel {
+    font-size: 0.58rem;
+  }
+
+  .segSub {
+    font-size: 0.5rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .seg,
+  .btn {
+    padding-left: 0.45rem;
+    padding-right: 0.45rem;
+  }
+
+  .segLabel {
+    font-size: 0.56rem;
+  }
+}
+
+/* ── Action buttons row ──────────────────────────── */
+.actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.7rem;
+}
+
+.playActions {
+  grid-template-columns: 1fr;
+}
+
+.btn {
+  padding: 0.8rem 1rem;
+  border: none;
+  border-radius: 3px;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
+}
+
+.btn:disabled { cursor: not-allowed; opacity: 0.5; }
+.btn:not(:disabled):active { transform: translateY(0) !important; }
+
+/* Generate — gold fill */
+.generateBtn {
+  background: var(--accent);
+  color: #0d0c15;
+  box-shadow: 0 4px 20px rgba(212, 164, 58, 0.22);
+}
+.generateBtn:hover:not(:disabled) {
+  background: #e8b832;
+  box-shadow: 0 6px 28px rgba(212, 164, 58, 0.38);
+  transform: translateY(-1px);
+}
+
+/* Solve — outlined blue */
+.solveBtn {
+  background: rgba(109, 179, 242, 0.1);
+  color: var(--solved);
+  border: 1px solid rgba(109, 179, 242, 0.35);
+  box-shadow: 0 4px 20px rgba(109, 179, 242, 0.08);
+}
+.solveBtn:hover:not(:disabled) {
+  background: rgba(109, 179, 242, 0.18);
+  box-shadow: 0 6px 28px rgba(109, 179, 242, 0.18);
+  transform: translateY(-1px);
+}
+
+.busy { opacity: 0.75; }
+
+/* Play mode — green */
+.playBtn {
+  background: rgba(74, 222, 128, 0.1);
+  color: #4ade80;
+  border: 1px solid rgba(74, 222, 128, 0.3);
+}
+.playBtn:hover:not(:disabled) {
+  background: rgba(74, 222, 128, 0.2);
+  transform: translateY(-1px);
+}
+
+/* Give Up — red-orange */
+.giveUpBtn {
+  background: rgba(251, 146, 60, 0.1);
+  color: #fb923c;
+  border: 1px solid rgba(251, 146, 60, 0.3);
+}
+.giveUpBtn:hover:not(:disabled) {
+  background: rgba(251, 146, 60, 0.2);
+  transform: translateY(-1px);
+}
+
+/* Stop — muted */
+.stopBtn {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-muted);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.stopBtn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-1px);
+}
+
+.btnIcon { font-size: 0.9rem; line-height: 1; }
+
+/* ── Spinner ─────────────────────────────────────── */
+.spinner {
+  width: 13px;
+  height: 13px;
+  border: 2px solid rgba(0, 0, 0, 0.2);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+.spinnerBlue {
+  border-color: rgba(109, 179, 242, 0.25);
+  border-top-color: var(--solved);
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }

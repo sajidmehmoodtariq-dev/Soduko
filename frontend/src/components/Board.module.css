@@ -1,0 +1,248 @@
+/* ── Board wrapper ───────────────────────────────── */
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  transition: opacity 0.2s;
+}
+
+.pulsing { opacity: 0.45; pointer-events: none; }
+
+/* ── Grid container ──────────────────────────────── */
+.board {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  width: min(92vw, 468px);
+  /* Outer border shares the box-border color */
+  border-top:    3px solid var(--border-outer);
+  border-left:   3px solid var(--border-outer);
+  border-right:  3px solid var(--border-outer);
+  border-bottom: 3px solid var(--border-outer);
+  background: var(--surface);
+  box-shadow:
+    0 0 0 1px rgba(212, 164, 58, 0.12),
+    0 8px 48px rgba(0, 0, 0, 0.6),
+    0 0 80px rgba(212, 164, 58, 0.04);
+}
+
+/* ── Ghost state (no puzzle loaded) ─────────────── */
+.ghost {
+  opacity: 0.28;
+  filter: saturate(0);
+}
+
+/* ── Cell base ───────────────────────────────────── */
+.cell {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Inner thin borders */
+  border-right:  1px solid var(--border-thin);
+  border-bottom: 1px solid var(--border-thin);
+  position: relative;
+  cursor: default;
+  /* Staggered fade-in */
+  animation: cellIn 0.35s ease both;
+  animation-delay: calc(var(--i) * 6ms);
+}
+
+.cell:hover:not(.ghostCell) {
+  background: rgba(212, 164, 58, 0.05);
+}
+
+/* ── Box-border overrides ────────────────────────── */
+.bt { border-top:    2.5px solid var(--border-box); }
+.bl { border-left:   2.5px solid var(--border-box); }
+.bb { border-bottom: 2.5px solid var(--border-box); }
+.br { border-right:  2.5px solid var(--border-box); }
+
+/* ── Ghost cell ──────────────────────────────────── */
+.ghostCell { background: transparent; }
+
+.playCellButton {
+  appearance: none;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+}
+
+.playCellButton:disabled {
+  cursor: not-allowed;
+}
+
+.playCellButton:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* ── Given clue cell ─────────────────────────────── */
+.clueCell { background: rgba(240, 236, 226, 0.04); }
+
+/* ── Empty (unsolved) cell ───────────────────────── */
+.emptyCell { background: transparent; }
+
+/* ── Solver-filled cell ──────────────────────────── */
+.solvedCell {
+  background: rgba(109, 179, 242, 0.07);
+  animation: solvedIn 0.28s ease both;
+  animation-delay: calc(var(--i) * 4ms);
+}
+
+/* ── Number ──────────────────────────────────────── */
+.num {
+  font-family: var(--font-num);
+  font-size: clamp(1rem, 3.6vw, 1.45rem);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--clue);
+  user-select: none;
+  /* Tiny vertical optical adjustment for Playfair */
+  margin-top: 0.05em;
+}
+
+.solvedCell .num {
+  color: var(--solved);
+  font-weight: 400;
+}
+
+/* ── Check result cells ──────────────────────────── */
+.correctCell {
+  background: var(--bg-correct, rgba(0, 255, 0, 0.1));
+  color: var(--text-correct, #4caf50);
+}
+
+.wrongCell {
+  background: var(--bg-wrong, rgba(255, 0, 0, 0.1));
+  color: var(--text-wrong, #f44336);
+  animation: shake 0.3s ease-in-out;
+}
+
+/* Visualization Styles */
+.placedCell {
+  background: rgba(33, 150, 243, 0.1);
+  color: #2196f3;
+  transition: all 0.2s ease;
+}
+
+.removedCell {
+  background: rgba(244, 67, 54, 0.2);
+  color: #f44336;
+  transition: all 0.2s ease;
+}
+
+.activeCell {
+  background: rgba(255, 235, 59, 0.3) !important;
+  box-shadow: inset 0 0 0 2px #ffeb3b;
+  transition: all 0.1s ease;
+  z-index: 10;
+}
+
+/* ── Play-mode input ─────────────────────────────── */
+.playInput {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  text-align: center;
+  font-family: var(--font-num);
+  font-size: clamp(1rem, 3.6vw, 1.45rem);
+  font-weight: 400;
+  color: #a5d8ff;
+  caret-color: var(--accent);
+  cursor: text;
+  padding: 0;
+}
+
+.playInput:focus {
+  background: rgba(212, 164, 58, 0.08);
+}
+
+.playCorrect { color: #4ade80 !important; }
+.playWrong   { color: #f87171 !important; }
+
+.playValue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-num);
+  font-size: clamp(1rem, 3.6vw, 1.45rem);
+  font-weight: 400;
+  color: #a5d8ff;
+  user-select: none;
+}
+
+.padWrap {
+  width: min(92vw, 468px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pad {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.padBtn {
+  padding: 0.75rem 0.5rem;
+  border: 1px solid rgba(212, 164, 58, 0.18);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s, border-color 0.15s;
+}
+
+.padBtn:hover {
+  background: rgba(212, 164, 58, 0.08);
+  transform: translateY(-1px);
+}
+
+.padBtnActive {
+  background: var(--accent-dim);
+  border-color: rgba(212, 164, 58, 0.4);
+  color: var(--accent);
+}
+
+.padBtnErase {
+  color: #fb923c;
+}
+
+/* ── Solved-cell entrance ────────────────────────── */
+@keyframes solvedIn {
+  from { opacity: 0; transform: scale(0.7); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ── Hint text below ghost board ─────────────────── */
+.hint {
+  font-family: var(--font-ui);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: 0.5rem;
+  text-align: center;
+}
+
+/* ── Cell entrance animation ─────────────────────── */
+@keyframes cellIn {
+  from { opacity: 0; transform: scale(0.88); }
+  to   { opacity: 1; transform: scale(1); }
+}

@@ -1,0 +1,94 @@
+.playerBar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--bg-surface, #1e1e1e);
+  border: 1px solid var(--border-color, #333);
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  align-items: center;
+}
+
+.controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.iconBtn {
+  background: none;
+  border: none;
+  color: #aaa;
+  font-size: 1.25rem;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.iconBtn:hover:not(:disabled) {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  transform: scale(1.1);
+}
+
+.iconBtn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.playBtn {
+  font-size: 1.75rem;
+  color: #fff;
+}
+
+.speedControl {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  justify-content: space-between;
+}
+
+.label {
+  font-size: 0.875rem;
+  color: #888;
+}
+
+.speedToggles {
+  display: flex;
+  background: #2a2a2a;
+  border-radius: 8px;
+  padding: 4px;
+}
+
+.speedBtn {
+  background: none;
+  border: none;
+  color: #888;
+  padding: 4px 12px;
+  font-size: 0.75rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.speedBtn:hover {
+  color: #ccc;
+}
+
+.speedBtn.active {
+  background: #444;
+  color: #fff;
+}
+
+.counter {
+  font-size: 0.875rem;
+  color: #aaa;
+  font-variant-numeric: tabular-nums;
+}

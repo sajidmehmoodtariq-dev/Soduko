@@ -1,0 +1,32 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg:           #0d0c15;
+  --surface:      #13121e;
+  --border-thin:  rgba(255, 255, 255, 0.07);
+  --border-box:   rgba(220, 170, 60, 0.75);
+  --border-outer: rgba(220, 170, 60, 0.9);
+  --clue:         #f0ece2;
+  --solved:       #6db3f2;
+  --accent:       #d4a43a;
+  --accent-dim:   rgba(212, 164, 58, 0.15);
+  --text:         #f0ece2;
+  --text-muted:   #55536a;
+  --font-num:     'Playfair Display', serif;
+  --font-ui:      'Syne', sans-serif;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+}
